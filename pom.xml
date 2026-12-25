@@ -16,7 +16,9 @@
         <selenium.version>4.50.0</selenium.version>
         <appium.version>11.1.0</appium.version>
         <testng.version>7.13.0</testng.version>
+        <webdrivermanager.version>6.4.1</webdrivermanager.version>
         <suite>web</suite>
+        <assertj.version>3.27.7</assertj.version>
     </properties>
 
     <dependencies>
@@ -38,6 +40,20 @@
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
