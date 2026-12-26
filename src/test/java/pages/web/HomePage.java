@@ -58,4 +58,22 @@ public class HomePage {
 
         return button.isEnabled();
     }
+
+    public void clickSearchButton() {
+        wait.until(
+            ExpectedConditions.refreshed(
+                webDriver -> {
+
+                    WebElement button = webDriver.findElement(SEARCH_BUTTON);
+
+                    if (!button.isDisplayed() || !button.isEnabled()) {
+                        return false;
+                    }
+
+                    button.click();
+                    return true;
+                }
+            )
+        );
+    }
 }

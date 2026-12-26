@@ -32,6 +32,10 @@ public final class Config {
         return getRequired("base.url");
     }
 
+    public static String getDomain() {
+        return getRequired("domain");
+    }
+
     public static Duration getTimeout() {
         long seconds = Long.parseLong(getRequired("timeout"));
 
