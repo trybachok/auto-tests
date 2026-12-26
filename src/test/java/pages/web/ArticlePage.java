@@ -7,6 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.net.URI;
+
 public class ArticlePage {
 
     private static final By HEADING =
@@ -21,10 +23,21 @@ public class ArticlePage {
     private static final By REPEATED_SEARCH_INPUT =
         By.cssSelector("#searchText input[name='search']");
 
+    private static final By SUN_LINK =
+        By.cssSelector("a#mwyw[rel='mw:WikiLink'][title='Солнце']");
+
     private final WebDriverWait wait;
 
+    private final WebDriver driver;
+
     public ArticlePage(WebDriver driver) {
+        this.driver = driver;
         this.wait = new WebDriverWait(driver, Config.getTimeout());
+    }
+
+    public void open(String path) {
+        URI uri = URI.create(Config.getBaseUrl());
+        driver.get(uri.resolve(path).toString());
     }
 
     public String getHeader() {
@@ -51,14 +64,18 @@ public class ArticlePage {
         ).getText();
     }
 
-
     public String getRepeatedSearchQuery() {
-
         WebElement searchInput = wait.until(
             ExpectedConditions.visibilityOfElementLocated(
                 REPEATED_SEARCH_INPUT
             )
         );
         return searchInput.getAttribute("value");
+    }
+
+    public void clickSunLink() {
+        wait.until(
+            ExpectedConditions.elementToBeClickable(SUN_LINK)
+        ).click();
     }
 }
