@@ -55,4 +55,16 @@ public final class Config {
 
         return value;
     }
+
+    public static String getAppiumUrl() {
+        return getRequired("appium.url");
+    }
+
+    public static String getAppPackage() {
+        return getRequired("android.app.package");
+    }
+
+    public static String getAppActivity() {
+        return getRequired("android.app.activity");
+    }
 }
