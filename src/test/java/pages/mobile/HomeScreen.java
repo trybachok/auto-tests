@@ -63,4 +63,10 @@ public class HomeScreen {
 
         return searchTab.isEnabled();
     }
+
+    public void openSearch() {
+        wait.until(
+            ExpectedConditions.elementToBeClickable(SEARCH_TAB)
+        ).click();
+    }
 }
