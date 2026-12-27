@@ -1,5 +1,6 @@
 package tests.web;
 
+import config.Config;
 import org.testng.annotations.Test;
 import pages.web.HomePage;
 
@@ -25,7 +26,7 @@ public final class HomePageTest extends BaseWebTest {
 
         assertThat(uri.getHost())
             .as("Главная страница должна принадлежать домену русской Википедии")
-            .isEqualTo("ru.wikipedia.org");
+            .isEqualTo(Config.getDomain());
 
         assertThat(uri.getPath())
             .as("Браузер должен открыть заглавную страницу")

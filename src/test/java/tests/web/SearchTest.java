@@ -5,6 +5,7 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.web.ArticlePage;
 import pages.web.HomePage;
+import pages.web.SearchResultsPage;
 
 import java.net.URI;
 
@@ -82,17 +83,17 @@ public class SearchTest extends BaseWebTest {
 
         homePage.clickSearchButton();
 
-        ArticlePage articlePage = new ArticlePage(driver);
+        SearchResultsPage resultsPage = new SearchResultsPage(driver);
 
-        assertThat(articlePage.getHeader())
-            .as("Заголовок страницы должен совпадать с запросом")
+        assertThat(resultsPage.getHeader())
+            .as("Страница должна отображать заголовок результатов поиска")
             .isEqualTo("Результаты поиска");
 
-        assertThat(articlePage.getArticleNotFoundMessage())
-            .as("Википедия должна сообщить об отсутствии статьи")
+        assertThat(resultsPage.getNoResultsMessage())
+            .as("Википедия должна сообщить об отсутствии результатов поиска")
             .isEqualTo("Соответствий запросу не найдено.");
 
-        assertThat(articlePage.getRepeatedSearchQuery())
+        assertThat(resultsPage.getRepeatedSearchQuery())
             .as("Поле повторного поиска должно содержать исходный запрос")
             .isEqualTo(query);
     }
