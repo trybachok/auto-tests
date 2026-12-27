@@ -70,4 +70,10 @@ public class SearchScreen {
                 + "[android.widget.TextView[1][@text=" + Quotes.escape(title) + "]]"
         );
     }
+
+    public void openArticle(String title) {
+        wait.until(
+            ExpectedConditions.elementToBeClickable(articleCard(title))
+        ).click();
+    }
 }
